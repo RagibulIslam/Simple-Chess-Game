@@ -13,9 +13,11 @@ public class GamePanel extends JPanel implements Runnable {
     final int FPS = 60;
     Thread gameThread;
     Board board=new Board();
+    Mouse mouse= new Mouse();
 
     public static ArrayList<Piece>pieces =new ArrayList<>();
     public static ArrayList<Piece>simPieces=new ArrayList<>();
+    
 
 
     public static final int WHITE=0;
@@ -26,7 +28,9 @@ public class GamePanel extends JPanel implements Runnable {
 
     public GamePanel(){
         setPreferredSize(new Dimension(WIDTH,HEIGHT));
-        setBackground(Color.PINK);
+        setBackground(Color.GRAY);
+        addMouseMotionListener(mouse);
+        addMouseListener(mouse);
         setPieces();
         copyPrices(pieces, simPieces);
 
@@ -37,40 +41,58 @@ public class GamePanel extends JPanel implements Runnable {
     }
 
     public static void setPieces() {
-        pieces.add(new pawn(WHITE,0,6));
-        pieces.add(new pawn(WHITE,1,6));
-        pieces.add(new pawn(WHITE,2,6));
-        pieces.add(new pawn(WHITE,3,6));
-        pieces.add(new pawn(WHITE,4,6));
-        pieces.add(new pawn(WHITE,5,6));
-        pieces.add(new pawn(WHITE,6,6));
-        pieces.add(new pawn(WHITE,7,6));
-        pieces.add(new rook(WHITE,0,7));
-        pieces.add(new rook(WHITE,7,7));
-        pieces.add(new kinght(WHITE,1,7));
-        pieces.add(new kinght(WHITE,6,7));
-        pieces.add(new bishop(WHITE,2,7));
-        pieces.add(new bishop(WHITE,5,7));
-        pieces.add(new queen(WHITE,3,7));
-        pieces.add(new king(WHITE,4,7));
+        pieces.add(new pawn(6,1,WHITE));
+        pieces.add(new pawn(7,1,WHITE));
+        pieces.add(new pawn(5,1,WHITE));
+        pieces.add(new pawn(4,1,WHITE));
+        pieces.add(new pawn(3,1,WHITE));
+        pieces.add(new pawn(2,1,WHITE));
+        pieces.add(new pawn(1,1,WHITE));
+        pieces.add(new pawn(0,1,WHITE));
+        pieces.add(new rook(7,0,WHITE));
+        pieces.add(new rook(0,0,WHITE));
+        pieces.add(new kinght(1,0,WHITE));
+        pieces.add(new kinght(6,0,WHITE));
+        pieces.add(new bishop(2,0,WHITE));
+        pieces.add(new bishop(5,0,WHITE));
+        pieces.add(new queen(4,0,WHITE));
+        pieces.add(new king(3,0,WHITE));
 
 
-        pieces.add(new pawn(BLACK,0,1));
-        pieces.add(new pawn(BLACK,1,1));
-        pieces.add(new pawn(BLACK,2,1));
-        pieces.add(new pawn(BLACK,3,1));
-        pieces.add(new pawn(BLACK,4,1));
-        pieces.add(new pawn(BLACK,5,1));
-        pieces.add(new pawn(BLACK,6,1));
-        pieces.add(new pawn(BLACK,7,1));
-        pieces.add(new rook(BLACK,0,0));
-        pieces.add(new rook(BLACK,7,0));
-        pieces.add(new kinght(BLACK,1,0));
-        pieces.add(new kinght(BLACK,6,0));
-        pieces.add(new bishop(BLACK,2,0));
-        pieces.add(new bishop(BLACK,5,0));
-        pieces.add(new queen(BLACK,3,0));
-        pieces.add(new king(BLACK,4,0));
+        pieces.add(new pawn(6,6,BLACK));
+        pieces.add(new pawn(7,6,BLACK));
+        pieces.add(new pawn(5,6,BLACK));
+        pieces.add(new pawn(4,6,BLACK));
+        pieces.add(new pawn(3,6,BLACK));
+        pieces.add(new pawn(2,6,BLACK));
+        pieces.add(new pawn(1,6,BLACK));
+        pieces.add(new pawn(0,6,BLACK));
+        pieces.add(new rook(7,7,BLACK));
+        pieces.add(new rook(0,7,BLACK));
+        pieces.add(new kinght(1,7,BLACK));
+        pieces.add(new kinght(6,7,BLACK));
+        pieces.add(new bishop(2,7,BLACK));
+        pieces.add(new bishop(5,7,BLACK));
+        pieces.add(new queen(4,7,BLACK));
+        pieces.add(new king(3,7,BLACK));
+
+
+        //pieces.add(new pawn(BLACK,0,1));
+        //pieces.add(new pawn(BLACK,1,1));
+        //pieces.add(new pawn(BLACK,2,1));
+        //pieces.add(new pawn(BLACK,3,1));
+        //pieces.add(new pawn(BLACK,4,1));
+        //pieces.add(new pawn(BLACK,5,1));
+        //pieces.add(new pawn(BLACK,6,1));
+        //pieces.add(new pawn(BLACK,7,1));
+        //pieces.add(new rook(BLACK,0,0));
+        //pieces.add(new rook(BLACK,7,0));
+        //pieces.add(new kinght(BLACK,1,0));
+        //pieces.add(new kinght(BLACK,6,0));
+        //pieces.add(new bishop(BLACK,2,0));
+        //pieces.add(new bishop(BLACK,5,0));
+        //pieces.add(new queen(BLACK,3,0));
+        //pieces.add(new king(BLACK,4,0));
 
     }
 
