@@ -17,7 +17,8 @@ public class GamePanel extends JPanel implements Runnable {
 
     public static ArrayList<Piece>pieces =new ArrayList<>();
     public static ArrayList<Piece>simPieces=new ArrayList<>();
-    
+    Piece activeP;
+
 
 
     public static final int WHITE=0;
@@ -128,17 +129,55 @@ public class GamePanel extends JPanel implements Runnable {
 
 
     private void update(){
+        if (mouse.pressed){
+            //mouse button pressed
+            if (activeP==null){
+                // if the activeP is null, check if you can pick a piece
+                for (Piece piece:simPieces){
+                    //if the mouse is on abn allay piece, pick it up as the activeP
+                    if (piece.color== currentColor &&
+                            piece.col== mouse.x/Board.SQUARE_SIZE &&
+                            piece.row== mouse.y/Board.SQUARE_SIZE){
+                        activeP=piece;
+                    }
+                }
+            }
+            else {
+                simulate();
+
+            }
+        }
+
+    }
+    private void simulate(){
+        activeP.x= mouse.x- Board.HALF_SQUARE_SIZE;
+        activeP.y= mouse.y-Board.HALF_SQUARE_SIZE;
+        activeP.col= activeP.getCol(activeP.x);
+        activeP.row=activeP.getRow(activeP.y);
 
     }
 
     public void paintComponent(Graphics g){
         super.paintComponent(g);
         Graphics2D g2 =(Graphics2D) g;
+        //board
         board.draw(g2);
 
         for (Piece p: simPieces){
             p.draw(g2);
         }
+
+        //if (activeP!=null){
+        //    g2.setColor(Color.white);
+        //    g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.7f));
+        //    g2.fillRect(activeP.col*Board.SQUARE_SIZE, activeP.row*Board.SQUARE_SIZE,Board.SQUARE_SIZE,Board.SQUARE_SIZE);
+        //    //g2.fillRect(activeP.col*Board.SQUARE_SIZE,activeP.row*Board.SQUARE_SIZE, Board.SQUARE_SIZE, Board.SQUARE_SIZE);
+        //
+        //    g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1f));
+        //    activeP.draw(g2);
+        //
+        //
+        //}
 
 
     }
