@@ -39,6 +39,17 @@ public class Piece {
     public int getY(int row){
         return row * Board.SQUARE_SIZE;
     }
+
+    public void updatePosition(){
+        x = getX(col);
+        y = getY(row);
+        preCol = getCol(x);
+        preRow=getRow(y);
+
+
+
+
+    }
     //make the pice image in center to detect the correct position
     public int getCol(int x){
         return (x+ Board.HALF_SQUARE_SIZE)/ Board.HALF_SQUARE_SIZE;

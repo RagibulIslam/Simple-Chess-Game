@@ -147,11 +147,19 @@ public class GamePanel extends JPanel implements Runnable {
 
             }
         }
+        if (mouse.pressed== false){
+            if (activeP!=null){
+                activeP.updatePosition();
+                activeP= null;
+
+
+            }
+        }
 
     }
     private void simulate(){
-        activeP.x= mouse.x- Board.HALF_SQUARE_SIZE;
-        activeP.y= mouse.y-Board.HALF_SQUARE_SIZE;
+        activeP.x= mouse.x - Board.HALF_SQUARE_SIZE;
+        activeP.y= mouse.y - Board.HALF_SQUARE_SIZE;
         activeP.col= activeP.getCol(activeP.x);
         activeP.row=activeP.getRow(activeP.y);
 
@@ -167,17 +175,17 @@ public class GamePanel extends JPanel implements Runnable {
             p.draw(g2);
         }
 
-        //if (activeP!=null){
-        //    g2.setColor(Color.white);
-        //    g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.7f));
-        //    g2.fillRect(activeP.col*Board.SQUARE_SIZE, activeP.row*Board.SQUARE_SIZE,Board.SQUARE_SIZE,Board.SQUARE_SIZE);
-        //    //g2.fillRect(activeP.col*Board.SQUARE_SIZE,activeP.row*Board.SQUARE_SIZE, Board.SQUARE_SIZE, Board.SQUARE_SIZE);
-        //
-        //    g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1f));
-        //    activeP.draw(g2);
-        //
-        //
-        //}
+        if (activeP!=null){
+            g2.setColor(Color.white);
+            g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.7f));
+            g2.fillRect(activeP.col*Board.SQUARE_SIZE, activeP.row*Board.SQUARE_SIZE,Board.SQUARE_SIZE,Board.SQUARE_SIZE);
+            g2.fillRect(activeP.col*Board.SQUARE_SIZE,activeP.row*Board.SQUARE_SIZE, Board.SQUARE_SIZE, Board.SQUARE_SIZE);
+
+            g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1f));
+            activeP.draw(g2);
+
+
+        }
 
 
     }
